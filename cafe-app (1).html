@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waiter App</title>
+<style>
+:root{--bg:#FBF6EF;--card:#fff;--ink:#2B1D14;--mute:#6B5848;--line:#E4D8C8;--acc:#B8431A;--grn:#2F6B4F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C140F;--card:#2A2019;--ink:#F5EBDD;--mute:#B9A894;--line:#4A3B30;--acc:#D2653A;--grn:#6FBF97}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit;font-size:16px}
+button{cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 110px;min-height:100vh}
+.hide{display:none!important}
+.btn{height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;width:100%}
+.in{display:block;width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--card);color:var(--ink);margin-top:6px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.ham{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ham span{display:block;width:20px;height:2px;background:var(--ink);margin:2.5px 0}
+.chips{display:flex;overflow-x:auto;padding:4px 0}
+.chip{height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;white-space:nowrap;margin-right:8px;flex:none}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tb{width:56px;padding:0;border-radius:12px;border-width:1px}
+.tb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:20px 0 8px}
+.grid{display:flex;flex-wrap:wrap;margin:0 -6px}
+.it{width:50%;padding:6px}
+.card{background:var(--card);border-radius:18px;padding:12px;height:100%;border:0;width:100%;text-align:left;color:var(--ink);display:block;position:relative}
+.ph{height:84px;border-radius:12px;background:#F3DCC4;color:#7A3A1C;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;margin-bottom:8px}
+.pr{font-size:14px;color:var(--mute);margin-top:4px}
+.q{position:absolute;top:8px;right:8px;min-width:26px;height:26px;border-radius:13px;background:var(--grn);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.fab{position:fixed;left:50%;margin-left:-30px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:30px;border:0;background:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ov{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,.5);z-index:5}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));z-index:6;max-height:85vh;overflow-y:auto}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.rb{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.rb.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:85%;background:var(--bg);z-index:6;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 20px;overflow-y:auto}
+.earn{background:var(--acc);color:#fff;border-radius:18px;padding:18px;margin:16px 0}
+.so{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--grn);color:#fff;padding:12px 18px;border-radius:14px;z-index:9;font-weight:600}
+h1,h2{margin:0}
+
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:16px;border:1px solid var(--line)}
+.seg button{flex:1;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:600}
+.seg button.on{background:var(--acc);color:#fff}
+.oc{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;background:var(--line);color:var(--ink)}
+.b2{height:48px;border:0;border-radius:12px;font-weight:600;padding:0 16px}
+.ok{background:var(--grn);color:#fff}.no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style></head><body>
+<div id="login" class="wrap" style="display:flex;flex-direction:column;justify-content:center">
+  <div style="width:64px;height:64px;border-radius:18px;background:var(--acc);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:16px">C</div>
+  <h1 id="lt" style="font-size:30px">Cafe sign in</h1>
+  <p id="lp" style="color:var(--mute);margin:8px 0 16px">Sign in with the account your owner gave you.</p>
+  <label style="font-size:13px;font-weight:600">Username<input id="u" class="in" type="text" autocapitalize="none" autocomplete="off"></label>
+  <label style="font-size:13px;font-weight:600;display:block;margin-top:14px">Password<input id="pw" class="in" type="password"></label>
+  <label id="cnw" class="hide" style="font-size:13px;font-weight:600;display:block;margin-top:14px">Cafe name<input id="cn" class="in" type="text" autocomplete="off"></label>
+  <p id="lerr" style="color:var(--acc);font-weight:600;min-height:20px;margin:12px 0 0"></p><button id="go" class="btn">Log in</button><button id="tg" class="b2 no" style="margin-top:12px;width:100%">New cafe? Create owner account</button>
+</div>
+
+<div id="app" class="wrap hide">
+  <div class="top"><button id="hb" class="ham" aria-label="Open menu"><span></span><span></span><span></span></button><div id="tinfo" style="font-size:13px;color:var(--mute);font-weight:500"></div></div>
+  <div style="margin-top:20px"><h1 id="wel" style="font-size:26px"></h1><p id="mot" style="color:var(--mute);margin:6px 0 0"></p></div>
+  <div id="wside">
+    <div class="lbl">TABLE</div><div id="tables" class="chips"></div>
+    <div id="cats" class="chips" style="margin-top:12px"></div>
+    <div id="grid" class="grid" style="margin-top:8px"></div>
+    <button id="fab" class="fab" aria-label="Open cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span id="bdg" class="bdg">0</span></button>
+  </div>
+  <div id="oside" class="hide"><div id="olist" style="margin-top:20px"></div></div>
+  <div id="cside" class="hide"><div id="ctabs" class="chips" style="margin-top:20px"></div><div id="clist" style="margin-top:8px"></div></div>
+</div>
+<div id="ov" class="ov hide"></div><div id="sheet" class="sheet hide"></div><div id="drawer" class="drawer hide"></div><div id="toast" class="toast hide"></div><div id="off" class="toast hide" style="background:var(--acc);top:auto;bottom:90px">No connection. Retrying…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var MENU=[{n:'Macchiato',p:65,c:'Hot'},{n:'Black Tea',p:35,c:'Hot'},{n:'Cappuccino',p:70,c:'Hot'},{n:'Spris Coffee',p:60,c:'Hot'},{n:'Iced Latte',p:80,c:'Cold'},{n:'Mango Juice',p:70,c:'Cold'},{n:'Avocado Juice',p:75,c:'Cold'},{n:'Burger',p:180,c:'Foods'},{n:'Pizza',p:220,c:'Foods'},{n:'Club Sandwich',p:150,c:'Foods'}];
+var CATS=['All','Hot','Cold','Foods'],cat='All',table=1,cart={},who='',role='waiter',ctab='new',last='';
+function $(i){return document.getElementById(i)}
+function clean(v){if(typeof v==='string')return v.replace(/[<>"'`&]/g,'');if(Array.isArray(v))return v.map(clean);if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){if(k!=='__proto__')o[k]=clean(v[k])});return o}return v}
+function load(){var d;try{d=clean(JSON.parse(localStorage.getItem('cafeDemo')))}catch(e){}d=d||{orders:[],log:[],seq:100};d.shifts=d.shifts||[];d.users=d.users||[];d.fails=d.fails||{};d.archive=d.archive||[];return d}
+var DB=load();
+function save(){try{localStorage.setItem('cafeDemo',JSON.stringify(DB))}catch(e){}}
+function now(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function log(a){DB.log.push(now()+' · '+who+' ('+role+') · '+a);save()}
+function count(){var t=0;for(var k in cart)t+=cart[k];return t}
+function total(){var t=0;MENU.forEach(function(m){t+=(cart[m.n]||0)*m.p});return t}
+function toast(s){var e=$('toast');e.textContent=s;e.className='toast';setTimeout(function(){e.className='toast hide'},1800)}
+function closeAll(){['ov','sheet','drawer'].forEach(function(i){$(i).className=$(i).className.replace(' hide','')+' hide'})}
+function money(f){var t=0;DB.orders.forEach(function(o){if(o.status==='paid'&&f(o))t+=o.sum});return t}
+function inc(w){var t=0,a=[].slice.call(arguments,1);DB.orders.forEach(function(o){if(o.waiter===w&&a.indexOf(o.status)>=0)t+=o.sum});return t}
+function eff(s){return s.cash+(s.bv==='bad'?0:s.bank)}
+function debt(s){return Math.max(0,(s.reg!=null?s.reg:s.exp)-eff(s))}
+function opn(w){return DB.orders.filter(function(o){return o.waiter===w&&o.status==='billed'&&!o.sh})}
+function usum(w){var t=0;opn(w).forEach(function(o){t+=o.sum});return t}
+function wdebt(w){var t=0;allShifts().forEach(function(s){if(s.waiter===w&&!s.res)t+=debt(s)});return t}
+function hand(w){var u=usum(w),d=wdebt(w);return (u?'Not yet handed over: '+u+' ETB':'All handed over')+(d?' · Debt: '+d+' ETB':'')}
+function lines(o){return o.items.map(function(i){return i.q+'× '+i.n}).join(', ')}
+var SL={pending:'Waiting for cashier',billed:'Accepted',paid:'Paid',rejected:'Rejected',cancelled:'Cancelled'};
+function render(){
+  $('wel').textContent='Welcome, '+who;
+  if(role==='waiter'){
+    $('mot').textContent='Have a good day. Let’s serve some smiles.';$('tinfo').textContent='Table '+table+' selected';
+    var h='';for(var i=1;i<=6;i++)h+='<button class="chip tb'+(i===table?' on':'')+'" data-t="'+i+'">T'+i+'</button>';$('tables').innerHTML=h;
+    h='';CATS.forEach(function(c){h+='<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'});$('cats').innerHTML=h;
+    h='';MENU.forEach(function(m){if(cat!=='All'&&m.c!==cat)return;var q=cart[m.n]||0;
+      h+='<div class="it"><button class="card" data-add="'+m.n+'" aria-label="Add '+m.n+' to cart">'+(q?'<span class="q">'+q+'</span>':'')+'<div class="ph">'+m.n.charAt(0)+'</div><div style="font-weight:600">'+m.n+'</div><div class="pr">'+m.p+' ETB</div></button></div>'});
+    $('grid').innerHTML=h;$('bdg').textContent=count();
+  }else if(role==='owner'){renderOwner()}else{
+    $('mot').textContent='Every order checked is a day well closed.';$('tinfo').textContent='Cashier';
+    var P=DB.orders.filter(function(o){return o.status==='pending'}),B=DB.orders.filter(function(o){return o.status==='billed'});
+    var tabs=[['new','New ('+P.length+')'],['done','Accepted ('+B.length+')'],['reg','Shift end']],h2='';
+    tabs.forEach(function(t){h2+='<button class="chip'+(ctab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'});$('ctabs').innerHTML=h2;
+    var L=ctab==='new'?P:DB.orders.filter(function(o){return o.status!=='pending'});
+    h2='';if(!L.length)h2='<p style="color:var(--mute);text-align:center;padding:32px 0">'+(ctab==='new'?'No new orders. Waiting for waiters…':'Nothing here yet.')+'</p>';
+    L.slice().reverse().forEach(function(o){h2+=card(o)});$('clist').innerHTML=ctab==='reg'?wlist():h2;
+  }
+}
+async function hashPw(p,salt){var en=new TextEncoder(),k=await crypto.subtle.importKey('raw',en.encode(p),'PBKDF2',false,['deriveBits']);var b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:en.encode(salt),iterations:100000,hash:'SHA-256'},k,256);return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+async function mkUser(n,p,r){var a=new Uint8Array(16);crypto.getRandomValues(a);var salt=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');return {name:n,role:r,salt:salt,hash:await hashPw(p,salt),on:true}}
+function nm(v){return v.replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,20)}
+function setupLogin(){DB=load();var f=!DB.users.length;$('lt').textContent=f?'Set up your cafe':'Cafe sign in';$('lp').textContent=f?'Create the owner account first. You will add staff next.':'Sign in with the account your owner gave you.';$('go').textContent=f?'Create owner account':'Log in'}
+async function doLogin(){var n=nm($('u').value),p=$('pw').value,e=$('lerr');e.textContent='';DB=load();
+  if(!n||!p){e.textContent='Enter username and password';return}
+  if(!DB.users.length){if(p.length<6){e.textContent='Password needs at least 6 characters';return}DB.users.push(await mkUser(n,p,'owner'));who=n;role='owner';log('created owner account');setupLogin()}
+  var key=n.toLowerCase(),f=DB.fails[key]||{n:0,until:0};
+  if(f.until>Date.now()){e.textContent='Too many tries. Wait 5 minutes.';return}
+  var us=DB.users.filter(function(x){return x.name.toLowerCase()===key&&x.on})[0];
+  var ok=us&&(await hashPw(p,us.salt))===us.hash;
+  if(!ok){f.n++;if(f.n>=5){f.until=Date.now()+300000;f.n=0}DB.fails[key]=f;save();e.textContent='Wrong username or password';return}
+  DB.fails[key]={n:0,until:0};who=us.name;role=us.role;log('logged in');showApp()}
+function showApp(){$('login').style.display='none';$('app').className='wrap';$('wside').className=role==='waiter'?'':'hide';$('cside').className=role==='cashier'?'':'hide';$('oside').className=role==='owner'?'':'hide';$('u').value='';$('pw').value='';last='';render();bump()}
+var idle=null;function bump(){clearTimeout(idle);if(who)idle=setTimeout(function(){logout();toast('Logged out (idle)')},300000)}
+document.addEventListener('click',bump);document.addEventListener('touchstart',bump);
+function logout(){closeAll();who='';cart={};role='waiter';$('app').className='wrap hide';$('login').className='wrap';$('login').style.display='flex';$('pw').value='';setupLogin()}
+function staffSheet(){DB=load();var h='<h2 style="font-size:20px">Staff</h2>';DB.users.forEach(function(u){h+='<div class="row"><div><b>'+u.name+'</b><div style="font-size:13px;color:var(--mute)">'+u.role+(u.on?'':' · removed')+'</div></div>'+(u.role!=='owner'&&u.on?'<button class="b2 no" data-rmstaff="'+u.name+'">Remove</button>':'')+'</div>'});
+  h+='<div class="lbl">ADD STAFF</div><input id="sn" class="in" placeholder="Username" autocapitalize="none"><input id="sp" class="in" type="password" placeholder="Password (min 6 characters)" style="margin-top:8px"><select id="sq" class="in" style="margin-top:8px"><option value="waiter">Waiter</option><option value="cashier">Cashier</option></select><p id="serr" style="color:var(--acc);font-weight:600;min-height:20px;margin:8px 0 0"></p><button class="btn" data-addstaff="1">Add staff</button>';showSheet(h)}
+async function addStaff(){if(role!=='owner')return;DB=load();var n=nm($('sn').value),p=$('sp').value,r=$('sq').value,e=$('serr');
+  if(!n||p.length<4){e.textContent='Enter a name and a password of 4+ characters';return}
+  if(r!=='waiter'&&r!=='cashier')return;
+  if(DB.users.some(function(x){return x.name.toLowerCase()===n.toLowerCase()})){e.textContent='That username is taken';return}
+  DB.users.push(await mkUser(n,p,r));log('added '+r+' '+n);save();staffSheet()}
+function rmStaff(n){if(role!=='owner')return;DB=load();DB.users.forEach(function(u){if(u.name===n&&u.role!=='owner'){u.on=false;log('removed staff '+n)}});save();staffSheet()}
+function fld(i,l){return '<label style="font-size:13px;display:block;margin-top:10px">'+l+'<input id="'+i+'" class="in" type="number" inputmode="decimal" placeholder="0"></label>'}
+function p2(n){return ('0'+n).slice(-2)}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function wday(k){return new Date(k+'T12:00:00').toLocaleDateString([],{weekday:'long',day:'numeric',month:'short',year:'numeric'})}
+function allShifts(){var a=[];DB.archive.forEach(function(d){a=a.concat(d.shifts)});return a.concat(DB.shifts)}
+function findSh(id){return allShifts().filter(function(x){return x.id==id})[0]}
+function wlist(){var names=[];DB.orders.forEach(function(o){if(names.indexOf(o.waiter)<0)names.push(o.waiter)});
+  if(!names.length)return '<p style="color:var(--mute);text-align:center;padding:32px 0">No waiters have sent orders yet.</p>';
+  var h='<p style="font-size:13px;color:var(--mute);margin:0 0 8px">At the end of a shift, tap the waiter to compare the register with the app.</p>';
+  names.forEach(function(n){var d=wdebt(n),u=usum(n),pn=DB.orders.filter(function(o){return o.waiter===n&&o.status==='pending'}).length,tag=d>0?'Debt '+d+' ETB':(u>0?'Ready to check':'Settled');h+='<button class="so" style="width:100%;border:0;text-align:left;color:var(--ink)" data-wv="'+n+'"><b>'+n+'</b> · App total '+u+' ETB'+(pn?' · '+pn+' pending':'')+'<div style="color:'+(d>0?'var(--acc)':'var(--grn)')+';font-weight:600;margin-top:4px">'+tag+'</div></button>'});return h}
+document.addEventListener('input',function(){var m=$('rmsg');if(!m)return;var a=+m.dataset.app,g=parseFloat($('rg').value)||0,c=parseFloat($('sc').value)||0,t=parseFloat($('sb').value)||0,df=g-a,r=g-c-t,x='';
+  if($('rg').value!==''){x=df===0?'Register matches the app. ':'Register is '+Math.abs(df)+' ETB '+(df>0?'MORE':'LESS')+' than the app. The owner will see this. ';x+=r>0?'Debt: '+r+' ETB. Ask to pay.':r<0?'Extra received: '+(-r)+' ETB.':'Paid in full.'}
+  m.style.color=(df!==0||r>0)?'var(--acc)':'var(--grn)';m.textContent=x;$('rbtn').textContent=df!==0?'Record with mismatch':'Record shift'});
+function shiftCard(s,ro){var d=debt(s),mm=s.reg!=null?s.reg-s.exp:0,h='<div class="oc"><div style="display:flex;justify-content:space-between"><b>'+s.waiter+'</b><span class="st">#'+s.id+' · '+(s.day||'')+' '+s.time+'</span></div><div style="font-size:13px;color:var(--mute);margin:6px 0">Checked by '+s.by+'<br>App '+s.exp+' · Register '+(s.reg!=null?s.reg:'-')+' · Cash '+s.cash+' · Transfer '+s.bank+'</div>';
+  if(mm!==0)h+='<div style="font-weight:700;color:var(--acc)">Register is '+Math.abs(mm)+' ETB '+(mm>0?'more':'less')+' than the app</div>';
+  if(s.bank>0)h+=s.bv?'<div style="font-weight:600">Transfer: '+(s.bv==='ok'?'verified by owner':'NOT genuine')+'</div>':(ro?'<div style="color:var(--mute);font-size:13px">Transfer waiting for owner check</div>':'<div style="display:flex;gap:8px;margin-top:6px"><button class="b2 ok" style="flex:1" data-bv="'+s.id+':ok">Transfer is genuine</button><button class="b2 no" data-bv="'+s.id+':bad">Not genuine</button></div>');
+  if(d>0)h+=s.res?'<div style="margin-top:8px;font-weight:600">Debt '+d+' ETB: '+s.res+'</div>':'<div style="margin-top:8px;font-weight:700;color:var(--acc)">Debt: '+d+' ETB</div>'+(ro?'':'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><button class="b2 no" data-res="'+s.id+':Paid back">Paid back</button><button class="b2 no" data-res="'+s.id+':Deduct from salary">Deduct from salary</button><button class="b2 no" data-res="'+s.id+':Forgiven">Forgive</button></div>');
+  else h+='<div style="margin-top:8px;color:var(--grn);font-weight:600">Settled</div>';return h+'</div>'}
+function renderOwner(){DB=load();$('mot').textContent='Here is how your cafe is doing today.';$('tinfo').textContent='Owner';
+  var bt=0,ut=0,ct=0,kt=0,rg=0,dt=0;DB.orders.forEach(function(o){if(o.status==='billed'){bt+=o.sum;if(!o.sh)ut+=o.sum}});DB.shifts.forEach(function(x){ct+=x.cash;rg+=x.reg||0;if(x.bv!=='bad')kt+=x.bank});allShifts().forEach(function(x){if(!x.res)dt+=debt(x)});
+  var pd=DB.orders.filter(function(o){return o.status==='pending'}),old=pd.reduce(function(m,o){return Math.min(m,o.ts||Date.now())},Date.now()),mins=Math.floor((Date.now()-old)/60000),pc=pd.length?'<div class="oc" style="font-weight:700;color:'+(mins>=5?'var(--acc)':'var(--ink)')+'">Waiting for cashier: '+pd.length+' order(s), oldest '+mins+' min</div>':'';
+  function bx(l,v){return '<div style="width:50%;padding:4px"><div class="oc" style="margin:0;height:100%"><div style="font-size:12px;color:var(--mute)">'+l+'</div><div style="font-size:20px;font-weight:700;margin-top:4px">'+v+' ETB</div></div></div>'}
+  var h='<div style="display:flex;flex-wrap:wrap;margin:0 -4px 12px">'+bx('Billed in app',bt)+bx('Register total',rg)+bx('Cash received',ct)+bx('Transfer received',kt)+'</div>'+pc+'<div class="oc" style="font-weight:700;color:'+(dt?'var(--acc)':'var(--grn)')+'">Open debt (all days): '+dt+' ETB</div><div class="oc" style="font-size:14px">Not yet checked by cashier: <b>'+ut+' ETB</b></div>';
+  var older=[];DB.archive.forEach(function(d){d.shifts.forEach(function(x){if(debt(x)>0&&!x.res)older.push(x)})});
+  if(older.length){h+='<div class="lbl">OLDER UNRESOLVED DEBTS</div>';older.forEach(function(x){h+=shiftCard(x)})}
+  h+='<div class="lbl">TODAY’S SHIFT CHECKS</div>';if(!DB.shifts.length)h+='<p style="color:var(--mute);text-align:center;padding:24px 0">No shifts checked yet.</p>';
+  DB.shifts.slice().reverse().forEach(function(x){h+=shiftCard(x)});$('olist').innerHTML=h}
+function summ(days){var T={bill:0,cash:0,bank:0,orders:0,days:days.length,w:{}};days.forEach(function(d){d.orders.forEach(function(o){if(o.status==='billed'){T.bill+=o.sum;T.orders++;var w=T.w[o.waiter]=T.w[o.waiter]||{bill:0,n:0,debt:0,days:{}};w.bill+=o.sum;w.n++;w.days[d.date]=1}});d.shifts.forEach(function(x){T.cash+=x.cash;if(x.bv!=='bad')T.bank+=x.bank;var w=T.w[x.waiter]=T.w[x.waiter]||{bill:0,n:0,debt:0,days:{}};if(!x.res)w.debt+=debt(x)})});return T}
+function sumHtml(T){var h='<div class="oc"><b>'+T.bill+' ETB billed</b> · '+T.orders+' orders · '+T.days+' day(s)<div style="font-size:13px;color:var(--mute)">Cash '+T.cash+' · Transfer '+T.bank+'</div></div>';
+  Object.keys(T.w).sort(function(a,b){return T.w[b].bill-T.w[a].bill}).forEach(function(n,i){var w=T.w[n];h+='<div class="so"><b>'+(i===0&&w.bill>0?'Top: ':'')+n+'</b> · '+w.bill+' ETB · '+w.n+' orders · '+Object.keys(w.days).length+' day(s)'+(w.debt?'<div style="color:var(--acc);font-weight:700">Unresolved debt: '+w.debt+' ETB</div>':'')+'</div>'});return h}
+function daysAll(){var a=DB.archive.slice();a.push({date:dkey(),orders:DB.orders,shifts:DB.shifts,live:1});return a}
+function histSheet(r){DB=load();var a=daysAll(),sel=a;if(r!=='all'){var c=dkey(new Date(Date.now()-(+r-1)*86400000));sel=a.filter(function(x){return x.date>=c})}
+  var h='<h2 style="font-size:20px">History &amp; reports</h2><div class="chips" style="margin-top:8px">'+[['7','Last 7 days'],['30','Last 30 days'],['all','All time']].map(function(x){return '<button class="chip'+(String(r)===x[0]?' on':'')+'" data-hist="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+sumHtml(summ(sel))+'<div class="lbl">OPEN A DATE</div><input id="hd" class="in" type="date" value="'+dkey()+'"><button class="btn" style="margin-top:8px" data-day="pick">Open date</button><div class="lbl">DAYS</div>';
+  a.slice().reverse().forEach(function(x){h+='<button class="so" style="width:100%;border:0;text-align:left;color:var(--ink)" data-day="'+x.date+'"><b>'+wday(x.date)+(x.live?' (today)':'')+'</b><div style="color:var(--mute);font-size:13px">'+summ([x]).bill+' ETB billed</div></button>'});showSheet(h)}
+function daySheet(k){DB=load();if(k==='pick')k=$('hd').value;var x=daysAll().filter(function(d){return d.date===k})[0];if(!x){toast('No data for that date');return}
+  var h='<h2 style="font-size:18px">'+wday(k)+'</h2>'+sumHtml(summ([x]))+'<div class="lbl">SHIFT CHECKS</div>';if(!x.shifts.length)h+='<p style="color:var(--mute)">No shift checks.</p>';
+  x.shifts.forEach(function(y){h+=shiftCard(y,1)});h+='<button class="btn" data-hist="7" style="margin-top:12px">Back to reports</button>';showSheet(h)}
+function dayOpen(){var n=0;DB.orders.forEach(function(o){if(o.status==='pending'||(o.status==='billed'&&!o.sh))n++});return n}
+function closeSheet(){DB=load();var n=dayOpen();showSheet('<h2 style="font-size:20px">Close the day</h2>'+(n?'<p style="color:var(--acc);font-weight:600">'+n+' order(s) are not settled yet. The cashier must accept every order and check every waiter first.</p><button class="btn" data-close="1">OK</button>':'<p style="color:var(--mute)">Today’s orders and shift checks move to History. Waiters and the cashier start tomorrow with a clean screen. Unresolved debts stay on your page until you resolve them.</p><button class="btn" data-closeyes="1">Close the day</button><button class="btn" data-close="1" style="margin-top:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)">Cancel</button>'))}
+function closeDay(){DB=load();if(dayOpen()){toast('Settle all orders first');return}var k=dkey(),e=DB.archive.filter(function(d){return d.date===k})[0];if(!e){e={date:k,orders:[],shifts:[]};DB.archive.push(e)}
+  e.orders=e.orders.concat(DB.orders);e.shifts=e.shifts.concat(DB.shifts);DB.orders=[];DB.shifts=[];log('closed the day '+k);save();closeAll();render();toast('Day closed. Clean slate for tomorrow.')}
+function card(o){
+  var h='<div class="oc"><div style="display:flex;justify-content:space-between;align-items:center"><b>Order #'+o.id+' · Table '+o.table+'</b><span class="st">'+SL[o.status]+'</span></div><div style="font-size:13px;color:var(--mute);margin:4px 0 8px">Waiter: <b>'+o.waiter+'</b> · '+o.time+'</div>';
+  o.items.forEach(function(i){h+='<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>'+i.q+'× '+i.n+'</span><span>'+(i.q*i.p)+' ETB</span></div>'});
+  h+='<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span>Total</span><span>'+o.sum+' ETB</span></div>';
+  if(o.status==='pending')h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="b2 ok" style="flex:1" data-bill="'+o.id+'">Accept &amp; issue bill</button></div>';
+  return h+'</div>';
+}
+function openCart(){
+  var h='<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:20px">Table '+table+' order</h2><span style="font-size:13px;color:var(--mute)">'+count()+' items</span></div>';
+  if(!count())h+='<p style="color:var(--mute);padding:24px 0;text-align:center">Your cart is empty. Tap an item to add it.</p>';
+  MENU.forEach(function(m){var q=cart[m.n];if(!q)return;
+    h+='<div class="row"><div><div style="font-weight:600">'+m.n+'</div><div style="font-size:13px;color:var(--mute)">'+m.p+' ETB × '+q+' = '+(m.p*q)+' ETB</div></div><div style="display:flex;align-items:center"><button class="rb" data-dec="'+m.n+'" aria-label="Decrease '+m.n+'">−</button><span style="min-width:30px;text-align:center;font-weight:700">'+q+'</span><button class="rb p" data-inc="'+m.n+'" aria-label="Increase '+m.n+'">+</button></div></div>'});
+  h+='<div style="display:flex;justify-content:space-between;padding:16px 0 12px;font-size:18px;font-weight:700"><span>Total</span><span>'+total()+' ETB</span></div><p style="font-size:12px;color:var(--mute);margin:0 0 10px">Once sent, an order is locked. You can cancel it only until the cashier accepts it.</p><button class="btn" data-send="1"'+(count()?'':' disabled style="opacity:.5"')+'>Send order to cashier</button>';
+  $('sheet').innerHTML=h;$('ov').className='ov';$('sheet').className='sheet';
+}
+function openDrawer(){DB=load();
+  var h='<div style="font-size:18px;font-weight:700">'+who+' · '+(role==='waiter'?'Waiter':role==='owner'?'Owner':'Cashier')+'</div>';
+  if(role==='waiter'){
+    h+='<div class="earn"><div style="font-size:13px;opacity:.9">Today’s income</div><div style="font-size:30px;font-weight:700;margin-top:4px">'+inc(who,'billed')+' ETB</div><div style="font-size:13px;margin-top:4px;opacity:.9">'+hand(who)+'</div></div><div class="lbl" style="margin-top:0">SENT ORDERS</div>';
+    var M=DB.orders.filter(function(o){return o.waiter===who});if(!M.length)h+='<p style="color:var(--mute);font-size:14px">No orders sent yet.</p>';
+    M.slice().reverse().forEach(function(o){h+='<div class="so"><b>#'+o.id+' · Table '+o.table+'</b> · '+o.sum+' ETB<div style="color:var(--mute);font-size:13px;margin:4px 0">'+lines(o)+'</div><span class="st">'+SL[o.status]+'</span>'+(o.status==='pending'?' <button class="b2 no" style="height:40px;margin-left:6px" data-cx="'+o.id+'">Cancel</button>':'')+'</div>'});
+  }else if(role==='owner'){h+='<button class="btn" data-staff="1" style="margin-top:16px">Manage staff</button><button class="btn" data-hist="7" style="margin-top:8px">History &amp; reports</button><button class="btn" data-closeday="1" style="margin-top:8px">Close the day</button><div class="lbl">ACTIVITY LOG</div>';DB.log.slice(-10).reverse().forEach(function(l){h+='<div style="font-size:12px;color:var(--mute);margin-bottom:6px">'+l+'</div>'})}else{
+    var bt=0,rt=0,dt=0,names=[];DB.orders.forEach(function(o){if(o.status==='billed')bt+=o.sum;if(names.indexOf(o.waiter)<0)names.push(o.waiter)});
+    DB.shifts.forEach(function(s){rt+=eff(s);if(!s.res)dt+=debt(s)});
+    h+='<div class="earn"><div style="font-size:13px;opacity:.9">Today’s billed total</div><div style="font-size:30px;font-weight:700;margin-top:4px">'+bt+' ETB</div><div style="font-size:13px;margin-top:4px;opacity:.9">Received '+rt+' ETB · Open debt '+dt+' ETB</div></div><div class="lbl" style="margin-top:0">WAITERS</div>';
+    if(!names.length)h+='<p style="color:var(--mute);font-size:14px">No orders yet.</p>';
+    names.forEach(function(n){var d=wdebt(n),u=usum(n),tag=d>0?'Debt '+d+' ETB':(u>0?'To collect '+u+' ETB':'Settled');h+='<button class="so" style="width:100%;border:0;text-align:left;color:var(--ink)" data-wv="'+n+'"><b>'+n+'</b> · '+inc(n,'billed')+' ETB billed<div style="color:'+(d>0?'var(--acc)':'var(--grn)')+';font-weight:600;margin-top:4px">'+tag+'</div></button>'});
+    h+='<div class="lbl">ACTIVITY LOG</div>';DB.log.slice(-6).reverse().forEach(function(l){h+='<div style="font-size:12px;color:var(--mute);margin-bottom:6px">'+l+'</div>'});
+  }
+  h+='<button class="btn" data-out="1" style="margin-top:16px;background:var(--card);color:var(--ink);border:1px solid var(--line)">Log out</button>';
+  $('drawer').innerHTML=h;$('ov').className='ov';$('drawer').className='drawer';
+}
+function setStatus(id,s,msg){DB=load();DB.orders.forEach(function(o){if(o.id==id&&o.status==='pending'&&((s==='billed'&&role==='cashier')||(s==='cancelled'&&role==='waiter'&&o.waiter===who))){o.status=s;log(msg+' #'+id)}});save();render();if($('drawer').className.indexOf('hide')<0)openDrawer()}
+function wsheet(n){DB=load();var u=usum(n),pn=DB.orders.filter(function(o){return o.waiter===n&&o.status==='pending'}).length,h='<h2 style="font-size:20px">'+n+'’s shift</h2><p style="margin:4px 0 12px;font-weight:700">App total (accepted orders): '+u+' ETB</p>';
+  if(pn)h+='<p style="color:var(--acc);font-weight:600">'+pn+' order(s) still waiting for you to accept.</p>';
+  if(u)h+='<div class="so"><b>Shift check</b>'+fld('rg','Register total for '+n+' (from the machine)')+fld('sc','Cash received (ETB)')+fld('sb','Transfer received (ETB)')+'<p id="rmsg" data-app="'+u+'" style="font-weight:700;min-height:22px;margin:12px 0 0"></p><button id="rbtn" class="btn" style="margin-top:8px" data-settle="'+n+'">Record shift</button></div>';
+  DB.shifts.filter(function(x){return x.waiter===n}).reverse().forEach(function(x){h+=shiftCard(x,1)});
+  DB.orders.filter(function(o){return o.waiter===n}).reverse().forEach(function(o){h+=card(o)});showSheet(h)}
+function showSheet(h){$('drawer').className='drawer hide';$('sheet').innerHTML=h;$('ov').className='ov';$('sheet').className='sheet'}
+document.addEventListener('click',function(e){
+  var t=e.target;while(t&&t!==document&&!(t.dataset&&(Object.keys(t.dataset).length||t.id==='fab'||t.id==='hb'||t.id==='ov'||t.id==='go')))t=t.parentNode;
+  if(!t||t===document)return;var d=t.dataset||{};
+  if(d.addstaff)addStaff();
+  else if(d.rmstaff)rmStaff(d.rmstaff);
+  else if(d.add){if((cart[d.add]||0)>=20){toast('Max 20 per item');return}cart[d.add]=(cart[d.add]||0)+1;render();toast(d.add+' added')}
+  else if(d.c){cat=d.c;render()}
+  else if(d.t){table=+d.t;render()}
+  else if(d.inc){if(cart[d.inc]>=20){toast('Max 20 per item');return}cart[d.inc]++;render();openCart()}
+  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];render();openCart()}
+  else if(d.send){if(!count()||role!=='waiter')return;DB=load();DB.seq++;var it=[];MENU.forEach(function(m){if(cart[m.n])it.push({n:m.n,p:m.p,q:cart[m.n]})});
+    DB.orders.push({id:DB.seq,table:table,waiter:who,items:it,sum:total(),status:'pending',time:now(),ts:Date.now()});log('sent order #'+DB.seq);cart={};render();closeAll();toast('Order sent to cashier')}
+  else if(d.bill)setStatus(d.bill,'billed','issued bill');
+  else if(d.cx)setStatus(d.cx,'cancelled','cancelled order');
+  else if(d.tab){ctab=d.tab;render()}
+  else if(d.rc){var o=DB.orders.filter(function(x){return x.id==d.rc})[0],h='<h2 style="font-size:20px">Receipt #'+o.id+'</h2><p style="color:var(--mute);font-size:13px;margin:4px 0 8px">Table '+o.table+' · '+o.waiter+' · '+o.time+'</p>';
+    o.items.forEach(function(i){h+='<div class="row"><span>'+i.q+'× '+i.n+'</span><span>'+(i.q*i.p)+' ETB</span></div>'});
+    h+='<div style="display:flex;justify-content:space-between;padding:16px 0 8px;font-size:18px;font-weight:700"><span>Total</span><span>'+o.sum+' ETB</span></div><p style="color:var(--grn);font-weight:600;margin:0 0 12px">'+(o.status==='paid'?'PAID — confirmed by cashier':'Issued by cashier — serve with this order')+'</p><button class="btn" data-close="1">Close</button>';showSheet(h)}
+  else if(d.wv){if(role==='cashier')wsheet(d.wv)}
+  else if(d.staff){if(role==='owner')staffSheet()}
+  else if(d.settle){if(role!=='cashier')return;var n=d.settle;DB=load();if(DB.orders.some(function(o){return o.waiter===n&&o.status==='pending'})){toast('Accept pending orders first');return}var u=opn(n);if(!u.length){toast('Nothing to collect');return}
+    var g=parseFloat($('rg').value),c=parseFloat($('sc').value)||0,k=parseFloat($('sb').value)||0;
+    if(!(g>=0&&c>=0&&k>=0&&g<=1000000&&c<=1000000&&k<=1000000)){toast('Enter the register total and valid amounts');return}
+    DB.seqS=(DB.seqS||0)+1;var sh={id:DB.seqS,waiter:n,reg:g,cash:c,bank:k,exp:0,day:dkey(),time:now(),by:who};u.forEach(function(o){o.sh=sh.id;sh.exp+=o.sum});DB.shifts.push(sh);
+    log('shift #'+sh.id+' '+n+': app '+sh.exp+', register '+g+', cash '+c+', transfer '+k);save();render();wsheet(n);toast('Shift recorded')}
+  else if(d.bv){if(role!=='owner')return;var p=d.bv.split(':');DB=load();var x=findSh(p[0]);if(x){x.bv=p[1];log('transfer '+(p[1]==='ok'?'verified':'marked NOT genuine')+' (shift #'+x.id+')')}save();render()}
+  else if(d.hist){if(role==='owner')histSheet(d.hist)}
+  else if(d.day){if(role==='owner')daySheet(d.day)}
+  else if(d.closeday){if(role==='owner')closeSheet()}
+  else if(d.closeyes){if(role==='owner')closeDay()}
+  else if(d.res){if(role!=='owner')return;var p=d.res.split(':');DB=load();var x=findSh(p[0]);if(x){x.res=p[1];log('debt: '+p[1]+' (shift #'+x.id+')')}save();render()}
+  else if(d.close)closeAll();
+  else if(d.out)logout();
+  else if(t.id==='fab')openCart();
+  else if(t.id==='hb')openDrawer();
+  else if(t.id==='ov')closeAll();
+  else if(t.id==='go')doLogin();
+});
+setInterval(function(){if(role!=='waiter'&&who){var s='';try{s=localStorage.getItem('cafeDemo')||''}catch(x){}if(s!==last){last=s;DB=load();render()}}},2000);
+setupLogin();
+</script><script>
+(function(){
+var URL_='https://bigrbtnmlxpxdfzgqryo.supabase.co',KEY='sb_publishable_Fb89ScKHDQSrfDPNqG5oIg_wLuT28O4';
+var SB=supabase.createClient(URL_,KEY),mode='login',busy=false,ids={},tm=null;
+function EMPTY(){return {orders:[],shifts:[],users:[],archive:[],log:[],fails:{},seq:0}}
+DB=EMPTY();load=function(){return DB};save=function(){};log=function(){};
+try{localStorage.removeItem('cafeDemo')}catch(_){}
+function mail(n){return n.toLowerCase().replace(/ /g,'')+'@cafe.local'}
+function hm(s){return new Date(s).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function net(ok){$('off').className='toast'+(ok?' hide':'')}
+async function refresh(){
+  try{
+    var since=new Date(Date.now()-90*864e5).toISOString();
+    var q=await Promise.all([
+      SB.from('profiles').select('id,username,role,active'),
+      SB.from('menu_items').select('name,price,category').eq('available',true).order('name'),
+      SB.from('orders').select('id,table_no,waiter_id,status,total,shift_id,created_at,closed_at,order_items(name,price,qty)').gte('created_at',since).order('id',{ascending:false}).limit(1500),
+      SB.from('shift_summary').select('*').order('id',{ascending:false}).limit(500),
+      SB.from('activity_log').select('actor_name,message,at').order('at',{ascending:false}).limit(12)]);
+    for(var i=0;i<q.length;i++)if(q[i].error)throw q[i].error;
+    var names={},D=EMPTY(),days={};ids={};
+    function day(k){return days[k]||(days[k]={date:k,orders:[],shifts:[]})}
+    q[0].data.forEach(function(p){names[p.id]=p.username;ids[p.username]=p.id;D.users.push({name:p.username,role:p.role,on:p.active})});
+    MENU=q[1].data.map(function(m){return {n:clean(m.name),p:m.price,c:m.category}}).sort(function(a,b){return CATS.indexOf(a.c)-CATS.indexOf(b.c)});
+    q[2].data.slice().reverse().forEach(function(o){
+      var x={id:o.id,table:o.table_no,waiter:names[o.waiter_id]||'?',status:o.status,sum:o.total,sh:o.shift_id,time:hm(o.created_at),ts:Date.parse(o.created_at),
+        items:(o.order_items||[]).map(function(i){return {n:clean(i.name),p:i.price,q:i.qty}})};
+      (o.closed_at?day(dkey(new Date(o.closed_at))).orders:D.orders).push(x)});
+    q[3].data.slice().reverse().forEach(function(s){
+      var x={id:s.id,waiter:names[s.waiter_id]||'?',by:names[s.cashier_id]||'?',reg:s.register_total,cash:s.cash,bank:s.bank,exp:s.expected,bv:s.bank_verified,
+        res:s.resolved?'Resolved':undefined,day:dkey(new Date(s.created_at)),time:hm(s.created_at)};
+      (s.closed_at?day(dkey(new Date(s.closed_at))).shifts:D.shifts).push(x)});
+    D.archive=Object.keys(days).sort().map(function(k){return days[k]});
+    D.log=q[4].data.slice().reverse().map(function(l){return hm(l.at)+' · '+clean(l.actor_name)+' · '+clean(l.message)});
+    DB=D;net(true);
+  }catch(e){net(false)}
+}
+function soon(){clearTimeout(tm);tm=setTimeout(async function(){if(!who)return;await refresh();render()},300)}
+async function enter(user){
+  var r=await SB.from('profiles').select('username,role,active').eq('id',user.id).maybeSingle();
+  if(!r.data||!r.data.active){await SB.auth.signOut();return 'This account is not active in any cafe'}
+  who=r.data.username;role=r.data.role;await refresh();showApp();
+  SB.removeAllChannels();
+  SB.channel('cafe').on('postgres_changes',{event:'*',schema:'public',table:'orders'},soon).on('postgres_changes',{event:'*',schema:'public',table:'shifts'},soon).subscribe();
+  return '';
+}
+async function go(){
+  var n=nm($('u').value),p=$('pw').value,c=nm($('cn').value),e=$('lerr');e.textContent='';
+  if(!n||!p){e.textContent='Enter username and password';return}
+  if(mode==='setup'&&(!c||p.length<6)){e.textContent='Enter a cafe name and a password of 6+ characters';return}
+  $('go').disabled=true;
+  try{
+    var r;
+    if(mode==='setup'){
+      r=await SB.auth.signUp({email:mail(n),password:p});
+      if(r.error||!r.data.session)r=await SB.auth.signInWithPassword({email:mail(n),password:p});
+      if(r.error){e.textContent=r.error.message;return}
+      var cr=await SB.rpc('create_cafe',{p_cafe_name:c,p_username:n});
+      if(cr.error&&cr.error.message.indexOf('already set up')<0){e.textContent=cr.error.message;return}
+    }else{
+      r=await SB.auth.signInWithPassword({email:mail(n),password:p});
+      if(r.error){e.textContent='Wrong username or password';return}
+    }
+    var m=await enter(r.data.user);if(m)e.textContent=m;
+  }catch(x){e.textContent='No connection. Try again.'}
+  finally{$('go').disabled=false}
+}
+setupLogin=function(){var s=mode==='setup';$('lt').textContent=s?'Set up your cafe':'Cafe sign in';
+  $('lp').textContent=s?'Create the owner account for your cafe.':'Sign in with the account your owner gave you.';
+  $('go').textContent=s?'Create cafe':'Log in';$('cnw').className=s?'':'hide';$('tg').textContent=s?'Back to sign in':'New cafe? Create owner account'};
+var lo=logout;logout=function(){SB.removeAllChannels();SB.auth.signOut();DB=EMPTY();lo()};
+async function mut(p,after){
+  var r=await p;
+  if(r.error)toast(String(r.error.message).slice(0,90));
+  await refresh();render();
+  if(!r.error&&after)after();
+}
+var H={
+  send:function(){if(!count()||role!=='waiter')return;var it=[];MENU.forEach(function(m){if(cart[m.n])it.push({name:m.n,qty:cart[m.n]})});
+    return mut(SB.rpc('send_order',{p_table:table,p_items:it}),function(){cart={};render();closeAll();toast('Order sent to cashier')})},
+  bill:function(v){return mut(SB.rpc('accept_order',{p_id:+v}))},
+  cx:function(v){return mut(SB.rpc('cancel_order',{p_id:+v}),function(){if($('drawer').className.indexOf('hide')<0)openDrawer()})},
+  settle:function(n){
+    var g=Math.round(parseFloat($('rg').value)),c=Math.round(parseFloat($('sc').value)||0),k=Math.round(parseFloat($('sb').value)||0);
+    if(!(g>=0&&c>=0&&k>=0)){toast('Enter the register total and valid amounts');return}
+    return mut(SB.rpc('record_shift',{p_waiter:ids[n],p_register:g,p_cash:c,p_bank:k}),function(){wsheet(n);toast('Shift recorded')})},
+  bv:function(v){var p=v.split(':');return mut(SB.rpc('verify_transfer',{p_shift:+p[0],p_ok:p[1]==='ok'}))},
+  res:function(v){return mut(SB.rpc('resolve_debt',{p_shift:+v.split(':')[0]}))},
+  closeyes:function(){return mut(SB.rpc('close_day'),function(){closeAll();toast('Day closed. Clean slate for tomorrow.')})},
+  rmstaff:function(n){return mut(SB.from('profiles').update({active:false}).eq('id',ids[n]),function(){staffSheet()})},
+  addstaff:async function(){
+    var n=nm($('sn').value),p=$('sp').value,r=$('sq').value,e=$('serr');
+    if(!n||p.length<6){e.textContent='Enter a name and a password of 6+ characters';return}
+    var x=await SB.functions.invoke('create-staff',{body:{username:n,password:p,role:r}});
+    if(x.error){var m='Could not add staff';try{m=(await x.error.context.json()).error||m}catch(_){}e.textContent=m;return}
+    await refresh();staffSheet()}
+};
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('button'):null;if(!t)return;var d=t.dataset;
+  var f=Object.keys(H).filter(function(k){return d[k]!==undefined})[0];
+  if(!f&&t.id!=='go'&&t.id!=='tg')return;
+  e.stopPropagation();bump();if(busy)return;busy=true;
+  Promise.resolve(f?H[f](d[f]):t.id==='go'?go():(mode=mode==='login'?'setup':'login',setupLogin()))
+    .catch(function(){toast('Something went wrong. Try again.')}).then(function(){busy=false});
+},true);
+window.addEventListener('offline',function(){net(false)});window.addEventListener('online',soon);
+setInterval(function(){if(who)soon()},20000);
+SB.auth.getSession().then(function(r){if(r.data&&r.data.session)enter(r.data.session.user)});
+setupLogin();
+})();
+</script>
+</body></html>
