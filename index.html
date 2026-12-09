@@ -355,7 +355,7 @@ var H={
     var n=nm($('sn').value),p=$('sp').value,r=$('sq').value,e=$('serr');
     if(!n||p.length<6){e.textContent='Enter a name and a password of 6+ characters';return}
     var x=await SB.functions.invoke('create-staff',{body:{username:n,password:p,role:r}});
-    if(x.error){var m='Could not add staff';try{m=(await x.error.context.json()).error||m}catch(_){}e.textContent=m;return}
+    if(x.error){var m='Could not add staff';try{var c=x.error.context,t=await c.text();try{m=JSON.parse(t).error||JSON.parse(t).msg||JSON.parse(t).message||t}catch(_){m=t}m='('+c.status+') '+String(m).slice(0,120)}catch(_){m+=' (no response from server)'}e.textContent=m;return}
     await refresh();staffSheet()}
 };
 document.addEventListener('click',function(e){
